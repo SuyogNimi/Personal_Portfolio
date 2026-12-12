@@ -858,6 +858,8 @@ footer {
 /* Left Column Styling */
 .experience-left {
   text-align: left;
+  position: sticky;
+  top: 100px;
 }
 
 .experience-tag {
@@ -969,11 +971,20 @@ footer {
 
 .exp-line {
   width: 2px;
-  background: linear-gradient(to bottom, rgba(211, 149, 248, 0.4), rgba(211, 149, 248, 0.05));
+  background: linear-gradient(to bottom, rgba(211, 149, 248, 0.45), rgba(211, 149, 248, 0.15));
   position: absolute;
   top: 0;
-  bottom: -40px;
+  bottom: -42px;
   z-index: 1;
+}
+
+.exp-timeline-item:first-child .exp-line {
+  top: 32px;
+}
+
+.exp-timeline-item:last-child .exp-line {
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(211, 149, 248, 0.35), rgba(211, 149, 248, 0.02));
 }
 
 .exp-node {
@@ -989,6 +1000,15 @@ footer {
   z-index: 2;
   position: relative;
   margin-top: 10px;
+}
+
+.exp-node--active {
+  border-color: rgba(90, 185, 189, 0.6);
+  box-shadow: 0 0 18px rgba(90, 185, 189, 0.25), 0 0 15px rgba(211, 149, 248, 0.2);
+}
+
+.exp-present {
+  color: #5ab9bd;
 }
 
 .exp-card {
@@ -1027,6 +1047,44 @@ footer {
 
 .exp-card:hover::after {
   opacity: 1;
+}
+
+.exp-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.exp-card-header .exp-job-title {
+  margin-bottom: 0;
+}
+
+.exp-badge-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #5ab9bd;
+  background: rgba(90, 185, 189, 0.12);
+  border: 1px solid rgba(90, 185, 189, 0.3);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.exp-badge-current::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #5ab9bd;
+  box-shadow: 0 0 6px #5ab9bd;
 }
 
 .exp-job-title {
@@ -1145,6 +1203,10 @@ footer {
   .experience-container {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+
+  .experience-left {
+    position: static;
   }
 
   .experience-title {
